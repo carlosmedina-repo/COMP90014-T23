@@ -1,0 +1,7 @@
+---
+- hosts: backend
+  tasks:
+    - name: Stop backend
+      community.docker.docker_compose:
+        project_src: ~/backend
+        state: absent
