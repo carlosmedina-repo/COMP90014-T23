@@ -1,0 +1,24 @@
+#https://testdriven.io/blog/dockerizing-flask-with-postgres-gunicorn-and-nginx/
+services:
+  flask:
+    restart: always
+    build: ./services/flask
+    command: gunicorn --bind 0.0.0.0:5000 server:app
+    expose:
+      - 5000
+    volumes:
+      - ./assets:/app/assets
+  nginx:
+    restart: always
+    build: ./services/nginx
+    ports:
+      - 80:80
+    depends_on:
+      - flask
+  assets:
+    restart: always
+    build: ./services/asset-server
+    ports:
+      - 8081:8081
+    volumes:
+      - ./assets:/app
